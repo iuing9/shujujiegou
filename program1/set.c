@@ -7,6 +7,7 @@
 #define MAX_STR_LEN 32
 #define ARRSET_MAX 100
 
+// 数组实现集合
 typedef struct {
     char data[ARRSET_MAX][MAX_STR_LEN];
     int size;
@@ -16,6 +17,7 @@ void arrset_init(ArrSet *s) {
     s->size = 0;
 }
 
+// 查找元素
 int arrset_contains(ArrSet *s, char *val) {
     for (int i = 0; i < s->size; i++) {
         if (strcmp(s->data[i], val) == 0) {
@@ -25,6 +27,7 @@ int arrset_contains(ArrSet *s, char *val) {
     return 0;
 }
 
+// 添加元素
 int arrset_add(ArrSet *s, char *val) {
     if (arrset_contains(s, val) || s->size >= ARRSET_MAX) {
         return 0;
@@ -34,6 +37,7 @@ int arrset_add(ArrSet *s, char *val) {
     return 1;
 }
 
+// 删除元素
 void arrset_remove(ArrSet *s, char *val) {
     int i;
     for (i = 0; i < s->size; i++) {
@@ -60,6 +64,7 @@ void arrset_print(ArrSet *s) {
     printf("}\n");
 }
 
+// 并集
 void arrset_union(ArrSet *a, ArrSet *b, ArrSet *res) {
     arrset_init(res);
     for (int i = 0; i < a->size; i++) {
@@ -70,6 +75,7 @@ void arrset_union(ArrSet *a, ArrSet *b, ArrSet *res) {
     }
 }
 
+// 交集
 void arrset_intersect(ArrSet *a, ArrSet *b, ArrSet *res) {
     arrset_init(res);
     for (int i = 0; i < a->size; i++) {
@@ -79,6 +85,7 @@ void arrset_intersect(ArrSet *a, ArrSet *b, ArrSet *res) {
     }
 }
 
+// 差集
 void arrset_diff(ArrSet *a, ArrSet *b, ArrSet *res) {
     arrset_init(res);
     for (int i = 0; i < a->size; i++) {
@@ -88,6 +95,7 @@ void arrset_diff(ArrSet *a, ArrSet *b, ArrSet *res) {
     }
 }
 
+// 判断子集
 int arrset_issubset(ArrSet *sub, ArrSet *sup) {
     for (int i = 0; i < sub->size; i++) {
         if (!arrset_contains(sup, sub->data[i])) {
@@ -132,11 +140,13 @@ void test_arrset() {
     printf("清空后 A.size = %d, B.size = %d\n\n", A.size, B.size);
 }
 
+// 链表节点
 typedef struct LinkNode {
     char data[MAX_STR_LEN];
     struct LinkNode *next;
 } LinkNode;
 
+// 链表实现集合
 typedef struct {
     LinkNode *head;
     int size;
