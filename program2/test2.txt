@@ -1,0 +1,13 @@
+Data structures are an important part of computer science. They help us organize information so that programs can store, search, and update data efficiently. In this course we have learned about arrays and linked lists. An array stores elements in a continuous block of memory, while a linked list connects each element to the next one through a pointer.
+
+The quick brown fox jumps over the lazy dog. This sentence is often used because it contains every letter of the English alphabet. When a text formatter processes a paragraph, it reads words one by one and places them on the current line. If the next word does not fit, the formatter starts a new line before printing that word.
+
+Pagination is another useful feature of a text formatter. A page usually contains a fixed number of lines, such as thirty lines in this assignment. When the current line count reaches the page limit, the formatter prints a page title and begins a new page. This makes long documents easier to read and print.
+
+Long words can be challenging for automatic formatting. A word such as Pneumonoultramicroscopicsilicovolcanoconiosis is very long, but it must still be treated as one single word. The formatter should never break the word into smaller parts, even when the word is longer than the remaining space on the current line.
+
+Good test data should cover many different situations. It should include short paragraphs, long paragraphs, repeated spaces, blank lines, punctuation marks, and unusually long words. By running the formatter on different files, we can check whether it handles each requirement correctly and produces clean, readable output every time.
+
+Testing is an essential step in software development. A program may look correct at first glance, but unexpected input can reveal hidden problems. For this assignment we should test not only ordinary text, but also empty lines, repeated spaces, and words of unusual length. A good test file helps us verify every formatting rule.
+
+In conclusion, text formatting combines several basic data structure skills. Characters are stored in buffers, words are organized in linked lists, and paragraphs are processed one after another. By completing this exercise we practice traversal, string handling, memory management, and careful control of line and page boundaries.

@@ -1,0 +1,13 @@
+This   is    the second test file for the text formatter.
+It contains several consecutive spaces that should be reduced to one.
+
+
+
+This paragraph comes after three empty lines.
+Only one empty line should remain between the two paragraphs.
+
+This line and the following line belong to the same paragraph.
+They should be joined into one continuous paragraph, not separated.
+Punctuation such as commas, periods, and question marks should stay with their words.
+Can you believe that Supercalifragilisticexpialidocious is a very long word?
+It must remain on a single line and never be split across two lines.
