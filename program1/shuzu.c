@@ -8,24 +8,15 @@ typedef struct {
     char shuju[SZMAX][ZICHANG];
     int geshu;
 } Shuzu;
-void chushihua(Shuzu *s);
-void qingkong(Shuzu *s);
-int tianjia(Shuzu *s, char *v);
-void shanchu(Shuzu *s, char *v);
-void bingji(Shuzu *a, Shuzu *b, Shuzu *r);
-void jiaoji(Shuzu *a, Shuzu *b, Shuzu *r);
-void chaji(Shuzu *a, Shuzu *b, Shuzu *r);
-int ziji(Shuzu *a, Shuzu *b);
-int baohan(Shuzu *s, char *v);
-int daxiao(Shuzu *s);
-void dayin(Shuzu *s);
-void ceshi(void);
+// 初始化集合
 void chushihua(Shuzu *s) {
     s->geshu = 0;
 }
+// 清空集合
 void qingkong(Shuzu *s) {
     s->geshu = 0;
 }
+// 添加元素
 int tianjia(Shuzu *s, char *v) {
     if (baohan(s, v) || s->geshu >= SZMAX) {
         return 0;
@@ -34,12 +25,11 @@ int tianjia(Shuzu *s, char *v) {
     s->geshu++;
     return 1;
 }
+// 删除指定元素
 void shanchu(Shuzu *s, char *v) {
     int i;
     for (i = 0; i < s->geshu; i++) {
-        if (strcmp(s->shuju[i], v) == 0) {
-            break;
-        }
+        if (strcmp(s->shuju[i], v) == 0) break;
     }
     if (i >= s->geshu) return;
     for (int j = i; j < s->geshu - 1; j++) {
@@ -47,57 +37,51 @@ void shanchu(Shuzu *s, char *v) {
     }
     s->geshu--;
 }
+// 并集
 void bingji(Shuzu *a, Shuzu *b, Shuzu *r) {
     chushihua(r);
-    for (int i = 0; i < a->geshu; i++) {
-        tianjia(r, a->shuju[i]);
-    }
-    for (int i = 0; i < b->geshu; i++) {
-        tianjia(r, b->shuju[i]);
-    }
+    for (int i = 0; i < a->geshu; i++) tianjia(r, a->shuju[i]);
+    for (int i = 0; i < b->geshu; i++) tianjia(r, b->shuju[i]);
 }
+// 交集
 void jiaoji(Shuzu *a, Shuzu *b, Shuzu *r) {
     chushihua(r);
     for (int i = 0; i < a->geshu; i++) {
-        if (baohan(b, a->shuju[i])) {
-            tianjia(r, a->shuju[i]);
-        }
+        if (baohan(b, a->shuju[i])) tianjia(r, a->shuju[i]);
     }
 }
+// 差集 a-b
 void chaji(Shuzu *a, Shuzu *b, Shuzu *r) {
     chushihua(r);
     for (int i = 0; i < a->geshu; i++) {
-        if (!baohan(b, a->shuju[i])) {
-            tianjia(r, a->shuju[i]);
-        }
+        if (!baohan(b, a->shuju[i])) tianjia(r, a->shuju[i]);
     }
 }
+// 判断子集
 int ziji(Shuzu *a, Shuzu *b) {
     for (int i = 0; i < a->geshu; i++) {
-        if (!baohan(b, a->shuju[i])) {
-            return 0;
-        }
+        if (!baohan(b, a->shuju[i])) return 0;
     }
     return 1;
 }
+// 判断是否包含元素
 int baohan(Shuzu *s, char *v) {
     for (int i = 0; i < s->geshu; i++) {
-        if (strcmp(s->shuju[i], v) == 0) {
-            return 1;
-        }
+        if (strcmp(s->shuju[i], v) == 0) return 1;
     }
     return 0;
 }
+// 获取集合大小
 int daxiao(Shuzu *s) {
     return s->geshu;
 }
+// 打印集合
 void dayin(Shuzu *s) {
     printf("{ ");
-    for (int i = 0; i < s->geshu; i++) {
-        printf("\"%s\" ", s->shuju[i]);
-    }
+    for (int i = 0; i < s->geshu; i++) printf("\"%s\" ", s->shuju[i]);
     printf("}\n");
 }
+// 测试入口
 void ceshi(void) {
     Shuzu a, b, r, ka, kb;
     char v[ZICHANG];
@@ -114,37 +98,25 @@ void ceshi(void) {
             while (1) {
                 scanf("%s", v);
                 if (strcmp(v, "end") == 0) break;
-                if (x == 1) {
-                    tianjia(&a, v);
-                } else {
-                    tianjia(&b, v);
-                }
+                if (x == 1) tianjia(&a, v);
+                else tianjia(&b, v);
             }
-        } else {
-            printf("输入无效，请重新选择\n");
-        }
+        } else printf("输入无效，请重新选择\n");
     }
-    printf("\n操作结果:\n");
-    printf("a: "); dayin(&a);
+    printf("\na: "); dayin(&a);
     printf("b: "); dayin(&b);
     printf("a 的元素个数: %d, b 的元素个数: %d\n", daxiao(&a), daxiao(&b));
-    ka = a;
-    kb = b;
-    qingkong(&ka);
-    qingkong(&kb);
-    printf("清空后 a 的元素个数: %d, b 的元素个数: %d\n", daxiao(&ka), daxiao(&kb));
+    ka = a; kb = b;
+    qingkong(&ka); qingkong(&kb);
+    printf("清空后 ka:%d, kb:%d\n", daxiao(&ka), daxiao(&kb));
     printf("请输入要判定的元素: ");
     scanf("%s", v);
     printf("%s 是否在 a 中: %s\n", v, baohan(&a, v) ? "是" : "否");
     printf("%s 是否在 b 中: %s\n", v, baohan(&b, v) ? "是" : "否");
-    bingji(&a, &b, &r);
-    printf("并集: "); dayin(&r);
-    jiaoji(&a, &b, &r);
-    printf("交集: "); dayin(&r);
-    chaji(&a, &b, &r);
-    printf("a 减 b: "); dayin(&r);
-    chaji(&b, &a, &r);
-    printf("b 减 a: "); dayin(&r);
+    bingji(&a, &b, &r); printf("并集: "); dayin(&r);
+    jiaoji(&a, &b, &r); printf("交集: "); dayin(&r);
+    chaji(&a, &b, &r); printf("a 减 b: "); dayin(&r);
+    chaji(&b, &a, &r); printf("b 减 a: "); dayin(&r);
     printf("a 是否是 b 的子集: %s\n", ziji(&a, &b) ? "是" : "否");
     while (1) {
         printf("请选择要删除元素的集合(1-a 2-b 0-不删除): ");
@@ -160,9 +132,7 @@ void ceshi(void) {
                 shanchu(&b, v);
                 printf("删除 %s 后 b: ", v); dayin(&b);
             }
-        } else {
-            printf("输入无效，请重新选择\n");
-        }
+        } else printf("输入无效，请重新选择\n");
     }
 }
 int main() {
