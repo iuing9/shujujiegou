@@ -2,92 +2,100 @@
 #include <string.h>
 #include <windows.h>
 #include <locale.h>
-#define ZICHANG 32
-#define SZMAX 100
+#define STR_LEN 32
+#define MAX_SIZE 100
 typedef struct {
-    char shuju[SZMAX][ZICHANG];
-    int geshu;
-} Shuzu;
+    char data[MAX_SIZE][STR_LEN];
+    int count;
+} ArraySet;
 // 初始化集合
-void chushihua(Shuzu *s) {
-    s->geshu = 0;
+void setInit(ArraySet *s) {
+    s->count = 0;
 }
 // 清空集合
-void qingkong(Shuzu *s) {
-    s->geshu = 0;
+void setClear(ArraySet *s) {
+    s->count = 0;
 }
 // 添加元素
-int tianjia(Shuzu *s, char *v) {
-    if (baohan(s, v) || s->geshu >= SZMAX) {
+int setAdd(ArraySet *s, char *v) {
+    if (setContains(s, v) || s->count >= MAX_SIZE) {
         return 0;
     }
-    strcpy(s->shuju[s->geshu], v);
-    s->geshu++;
+    strcpy(s->data[s->count], v);
+    s->count++;
     return 1;
 }
 // 删除指定元素
-void shanchu(Shuzu *s, char *v) {
+void setRemove(ArraySet *s, char *v) {
     int i;
-    for (i = 0; i < s->geshu; i++) {
-        if (strcmp(s->shuju[i], v) == 0) break;
+    for (i = 0; i < s->count; i++) {
+        if (strcmp(s->data[i], v) == 0) break;
     }
-    if (i >= s->geshu) return;
-    for (int j = i; j < s->geshu - 1; j++) {
-        strcpy(s->shuju[j], s->shuju[j+1]);
+    if (i >= s->count) return;
+    for (int j = i; j < s->count - 1; j++) {
+        strcpy(s->data[j], s->data[j+1]);
     }
-    s->geshu--;
+    s->count--;
 }
 // 并集
-void bingji(Shuzu *a, Shuzu *b, Shuzu *r) {
-    chushihua(r);
-    for (int i = 0; i < a->geshu; i++) tianjia(r, a->shuju[i]);
-    for (int i = 0; i < b->geshu; i++) tianjia(r, b->shuju[i]);
+void setUnion(ArraySet *a, ArraySet *b, ArraySet *r) {
+    setInit(r);
+    for (int i = 0; i < a->count; i++){
+        setAdd(r, a->data[i]);
+    }
+    for (int i = 0; i < b->count; i++){
+        setAdd(r, b->data[i]);
+    }
 }
 // 交集
-void jiaoji(Shuzu *a, Shuzu *b, Shuzu *r) {
-    chushihua(r);
-    for (int i = 0; i < a->geshu; i++) {
-        if (baohan(b, a->shuju[i])) tianjia(r, a->shuju[i]);
+void setIntersect(ArraySet *a, ArraySet *b, ArraySet *r) {
+    setInit(r);
+    for (int i = 0; i < a->count; i++){
+        if (setContains(b, a->data[i])){
+            setAdd(r, a->data[i]);
+        }
     }
 }
 // 差集 a-b
-void chaji(Shuzu *a, Shuzu *b, Shuzu *r) {
-    chushihua(r);
-    for (int i = 0; i < a->geshu; i++) {
-        if (!baohan(b, a->shuju[i])) tianjia(r, a->shuju[i]);
+void setDiff(ArraySet *a, ArraySet *b, ArraySet *r) {
+    setInit(r);
+    for (int i = 0; i < a->count; i++) {
+        if (!setContains(b, a->data[i])){
+            setAdd(r, a->data[i]);
+        }
     }
 }
 // 判断子集
-int ziji(Shuzu *a, Shuzu *b) {
-    for (int i = 0; i < a->geshu; i++) {
-        if (!baohan(b, a->shuju[i])) return 0;
+int setIsSubset(ArraySet *a, ArraySet *b) {
+    for (int i = 0; i < a->count; i++) {
+        if (!setContains(b, a->data[i])) return 0;
     }
     return 1;
 }
 // 判断是否包含元素
-int baohan(Shuzu *s, char *v) {
-    for (int i = 0; i < s->geshu; i++) {
-        if (strcmp(s->shuju[i], v) == 0) return 1;
+int setContains(ArraySet *s, char *v) {
+    for (int i = 0; i < s->count; i++) {
+        if (strcmp(s->data[i], v) == 0) return 1;
     }
     return 0;
 }
 // 获取集合大小
-int daxiao(Shuzu *s) {
-    return s->geshu;
+int setSize(ArraySet *s) {
+    return s->count;
 }
 // 打印集合
-void dayin(Shuzu *s) {
+void setPrint(ArraySet *s) {
     printf("{ ");
-    for (int i = 0; i < s->geshu; i++) printf("\"%s\" ", s->shuju[i]);
+    for (int i = 0; i < s->count; i++) printf("\"%s\" ", s->data[i]);
     printf("}\n");
 }
 // 测试入口
-void ceshi(void) {
-    Shuzu a, b, r, ka, kb;
-    char v[ZICHANG];
+void test(void) {
+    ArraySet a, b, r, ka, kb;
+    char v[STR_LEN];
     int x;
-    chushihua(&a);
-    chushihua(&b);
+    setInit(&a);
+    setInit(&b);
     printf("数组实现测试:\n");
     while (1) {
         printf("请选择要添加元素的集合(1-a 2-b 0-不添加): ");
@@ -98,26 +106,26 @@ void ceshi(void) {
             while (1) {
                 scanf("%s", v);
                 if (strcmp(v, "end") == 0) break;
-                if (x == 1) tianjia(&a, v);
-                else tianjia(&b, v);
+                if (x == 1) setAdd(&a, v);
+                else setAdd(&b, v);
             }
         } else printf("输入无效，请重新选择\n");
     }
-    printf("\na: "); dayin(&a);
-    printf("b: "); dayin(&b);
-    printf("a 的元素个数: %d, b 的元素个数: %d\n", daxiao(&a), daxiao(&b));
+    printf("\na: "); setPrint(&a);
+    printf("b: "); setPrint(&b);
+    printf("a 的元素个数: %d, b 的元素个数: %d\n", setSize(&a), setSize(&b));
     ka = a; kb = b;
-    qingkong(&ka); qingkong(&kb);
-    printf("清空后 ka:%d, kb:%d\n", daxiao(&ka), daxiao(&kb));
+    setClear(&ka); setClear(&kb);
+    printf("清空后 ka:%d, kb:%d\n", setSize(&ka), setSize(&kb));
     printf("请输入要判定的元素: ");
     scanf("%s", v);
-    printf("%s 是否在 a 中: %s\n", v, baohan(&a, v) ? "是" : "否");
-    printf("%s 是否在 b 中: %s\n", v, baohan(&b, v) ? "是" : "否");
-    bingji(&a, &b, &r); printf("并集: "); dayin(&r);
-    jiaoji(&a, &b, &r); printf("交集: "); dayin(&r);
-    chaji(&a, &b, &r); printf("a 减 b: "); dayin(&r);
-    chaji(&b, &a, &r); printf("b 减 a: "); dayin(&r);
-    printf("a 是否是 b 的子集: %s\n", ziji(&a, &b) ? "是" : "否");
+    printf("%s 是否在 a 中: %s\n", v, setContains(&a, v) ? "是" : "否");
+    printf("%s 是否在 b 中: %s\n", v, setContains(&b, v) ? "是" : "否");
+    setUnion(&a, &b, &r); printf("并集: "); setPrint(&r);
+    setIntersect(&a, &b, &r); printf("交集: "); setPrint(&r);
+    setDiff(&a, &b, &r); printf("a 减 b: "); setPrint(&r);
+    setDiff(&b, &a, &r); printf("b 减 a: "); setPrint(&r);
+    printf("a 是否是 b 的子集: %s\n", setIsSubset(&a, &b) ? "是" : "否");
     while (1) {
         printf("请选择要删除元素的集合(1-a 2-b 0-不删除): ");
         scanf("%d", &x);
@@ -126,11 +134,11 @@ void ceshi(void) {
             printf("请输入要删除的元素: ");
             scanf("%s", v);
             if (x == 1) {
-                shanchu(&a, v);
-                printf("删除 %s 后 a: ", v); dayin(&a);
+                setRemove(&a, v);
+                printf("删除 %s 后 a: ", v); setPrint(&a);
             } else {
-                shanchu(&b, v);
-                printf("删除 %s 后 b: ", v); dayin(&b);
+                setRemove(&b, v);
+                printf("删除 %s 后 b: ", v); setPrint(&b);
             }
         } else printf("输入无效，请重新选择\n");
     }
@@ -138,6 +146,6 @@ void ceshi(void) {
 int main() {
     SetConsoleOutputCP(65001);
     setlocale(LC_ALL, ".UTF8");
-    ceshi();
+    test();
     return 0;
 }
