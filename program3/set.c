@@ -146,6 +146,13 @@ int peidui(int r, int t)
         {
             hebing(w[i], w[i + 1], w2[k]);
         }
+        else
+        {
+            if (rename(w[i], w2[k]) != 0)
+            {
+                printf("rename 失败: %s -> %s\n", w[i], w2[k]);
+            }
+        }
         k++;
     }
     for (i = 0; i < r; i++)
