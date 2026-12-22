@@ -106,7 +106,7 @@ void setPrint(SetList *s) {
 }
 // 测试入口
 void test(void) {
-    SetList l1, l2, r, k1, k2;
+    SetList l1, l2, r;
     char v[STR_LEN];
     int x;
     setInit(&l1); setInit(&l2);
@@ -119,16 +119,11 @@ void test(void) {
             printf("输入元素，end 停止：\n");
             while (scanf("%s", v), strcmp(v, "end"))
                 x == 1 ? setAdd(&l1, v) : setAdd(&l2, v);
-        } else printf("无效输入\n");
+        }
     }
     printf("\nl1: "); setPrint(&l1);
     printf("l2: "); setPrint(&l2);
     printf("l1大小：%d，l2大小：%d\n", setSize(&l1), setSize(&l2));
-    setInit(&k1); setInit(&k2);
-    for (Node *p = l1.head; p; p = p->next) setAdd(&k1, p->data);
-    for (Node *p = l2.head; p; p = p->next) setAdd(&k2, p->data);
-    setClear(&k1); setClear(&k2);
-    printf("清空后 k1:%d, k2:%d\n", setSize(&k1), setSize(&k2));
     printf("输入待查找元素：");
     scanf("%s", v);
     printf("%s 在 l1：%s；在 l2：%s\n", v, setContains(&l1, v) ? "是" : "否", setContains(&l2, v) ? "是" : "否");
@@ -145,7 +140,7 @@ void test(void) {
             scanf("%s", v);
             x == 1 ? setRemove(&l1, v) : setRemove(&l2, v);
             x == 1 ? (printf("l1："), setPrint(&l1)) : (printf("l2："), setPrint(&l2));
-        } else printf("无效输入\n");
+        }
     }
 }
 int main() {

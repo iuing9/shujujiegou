@@ -91,7 +91,7 @@ void setPrint(ArraySet *s) {
 }
 // 测试入口
 void test(void) {
-    ArraySet a, b, r, ka, kb;
+    ArraySet a, b, r;
     char v[STR_LEN];
     int x;
     setInit(&a);
@@ -109,14 +109,11 @@ void test(void) {
                 if (x == 1) setAdd(&a, v);
                 else setAdd(&b, v);
             }
-        } else printf("输入无效，请重新选择\n");
+        }
     }
     printf("\na: "); setPrint(&a);
     printf("b: "); setPrint(&b);
     printf("a 的元素个数: %d, b 的元素个数: %d\n", setSize(&a), setSize(&b));
-    ka = a; kb = b;
-    setClear(&ka); setClear(&kb);
-    printf("清空后 ka:%d, kb:%d\n", setSize(&ka), setSize(&kb));
     printf("请输入要判定的元素: ");
     scanf("%s", v);
     printf("%s 是否在 a 中: %s\n", v, setContains(&a, v) ? "是" : "否");
@@ -140,7 +137,7 @@ void test(void) {
                 setRemove(&b, v);
                 printf("删除 %s 后 b: ", v); setPrint(&b);
             }
-        } else printf("输入无效，请重新选择\n");
+        }
     }
 }
 int main() {
