@@ -41,9 +41,7 @@ void freeNode(Node *p)
 // 文本预处理：压缩连续空格，多个空行转为两个换行作为段落分隔标记
 void chuli(char *v, char *w)
 {
-    int i = 0, j = 0;
-    int x = 1;
-    int y = 0;
+    int i = 0, j = 0, x = 1, y = 0;
     while (v[i] != '\0')
     {
         if (v[i] == '\r')
@@ -83,10 +81,9 @@ void chuli(char *v, char *w)
 // 按照段落标记"\n\n"切分文本，一段存入一个数组元素，返回段落总数
 int split(char *v, char w[][A], int q)
 {
-    int i = 0;
+    int i = 0, k;
     char *p = v;
     char *r = strstr(v, "\n\n");
-    int k;
     while (r && i < q)
     {
         k = r - p;
@@ -190,9 +187,7 @@ void layout(char *v, b r)
 {
     char w[C];
     char x[64][A];
-    int i, j;
-    int p = 0;
-    int q = 1;
+    int i, j, p = 0, q = 1;
     chuli(v, w);
     j = split(w, x, 64);
     printf("第%d页:\n", q);
@@ -215,8 +210,7 @@ int read(char *v, int q)
     char z[256];
     FILE *r;
     char w[A];
-    int p = 0;
-    int k;
+    int p = 0, k;
     printf("请输入文件名: ");
     scanf("%s", z);
     r = fopen(z, "r");
