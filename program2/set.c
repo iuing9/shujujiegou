@@ -87,7 +87,7 @@ int split(char *v, char w[][A], int q)
     char *p = v;
     char *r = strstr(v, "\n\n");
     int k;
-    while (r != NULL && i < q)
+    while (r && i < q)
     {
         k = r - p;
         strncpy(w[i], p, k);
@@ -161,7 +161,7 @@ void print(Node *p, b r, int *q, int *s)
         putchar(' ');
     i = r.x;
     int k = 1;
-    while (p != NULL)
+    while (p)
     {
         w = strlen(p->s);
         if (!k && i + 1 + w > r.z)
